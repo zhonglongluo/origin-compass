@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #08090e;
+  --surface: #11131c;
+  --surface-elevated: #171a26;
+  --border: rgba(255, 255, 255, 0.08);
+  --gold: #e6c67c;
+  --jade: #38d9b9;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: #f3f1ea;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.celestial-bg {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(230, 198, 124, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 25%, rgba(56, 217, 185, 0.08), transparent 55%);
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(23, 26, 38, 0.82), rgba(14, 16, 24, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(12px);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    background-image: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .glass-card {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    color: #111827 !important;
+    break-inside: avoid;
+  }
+  .print-text-dark,
+  .glass-card * {
+    color: #111827 !important;
+  }
+}
