@@ -2,9 +2,24 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://origin-compass-one.vercel.app"
+  ),
   title: "OriginCompass | Nature × Nurture Life Blueprint & Decision Compass",
   description:
     "Decode your innate Eastern BaZi, I Ching & Western Astrology blueprint against your acquired MBTI persona. Quantify internal friction and clarify your next move.",
+  openGraph: {
+    title: "OriginCompass | Nature × Nurture Life Blueprint & Decision Compass",
+    description:
+      "Eastern BaZi & I Ching × Western Astrology × Numerology × MBTI — Quantify hidden burnout and clarify your next move.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OriginCompass | Nature × Nurture Life Blueprint",
+    description:
+      "Cross-map your innate BaZi & Astrology against acquired MBTI to pinpoint hidden burnout.",
+  },
 };
 
 export default function RootLayout({

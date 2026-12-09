@@ -31,6 +31,8 @@ import {
 } from "@/lib/engine/types";
 import { RadarChart } from "./RadarChart";
 import { CompatibilityPanel } from "./CompatibilityPanel";
+import { DecisionOraclePanel } from "./DecisionOraclePanel";
+import { QuickMbtiQuiz } from "./QuickMbtiQuiz";
 
 const ELEMENT_COLORS: Record<FiveElement, string> = {
   Wood: "bg-emerald-400",
@@ -57,7 +59,9 @@ const FOCUS_OPTIONS: { id: FocusArea; en: string; zh: string }[] = [
 
 export function CompassApp() {
   const [locale, setLocale] = useState<Locale>("en");
-  const [activeTab, setActiveTab] = useState<"personal" | "compatibility">("personal");
+  const [activeTab, setActiveTab] = useState<"personal" | "compatibility" | "oracle">("personal");
+  const [showMbtiQuiz, setShowMbtiQuiz] = useState(false);
+  const [quizResultBadge, setQuizResultBadge] = useState<MBTIType | null>(null);
 
   const [birthDate, setBirthDate] = useState("1996-08-15");
   const [birthTime, setBirthTime] = useState("14:30");
@@ -283,11 +287,11 @@ export function CompassApp() {
         </p>
 
         {/* Mode Switcher */}
-        <div className="mt-6 inline-flex rounded-xl border border-white/10 bg-black/40 p-1">
+        <div className="mt-6 inline-flex flex-wrap justify-center gap-1 rounded-xl border border-white/10 bg-black/40 p-1">
           <button
             type="button"
             onClick={() => setActiveTab("personal")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               activeTab === "personal"
                 ? "bg-amber-300 text-zinc-950"
                 : "text-stone-300 hover:text-stone-100"
@@ -299,7 +303,7 @@ export function CompassApp() {
           <button
             type="button"
             onClick={() => setActiveTab("compatibility")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               activeTab === "compatibility"
                 ? "bg-amber-300 text-zinc-950"
                 : "text-stone-300 hover:text-stone-100"
@@ -308,11 +312,25 @@ export function CompassApp() {
             <Users className="h-3.5 w-3.5" />
             {t("2-Person Compatibility", "双人关系合盘")}
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("oracle")}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+              activeTab === "oracle"
+                ? "bg-amber-300 text-zinc-950"
+                : "text-stone-300 hover:text-stone-100"
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            {t("I Ching Decision Oracle", "当下决策一卦")}
+          </button>
         </div>
       </section>
 
       {activeTab === "compatibility" ? (
         <CompatibilityPanel locale={locale} />
+      ) : activeTab === "oracle" ? (
+        <DecisionOraclePanel locale={locale} />
       ) : (
         <>
           {/* Personal Input Card */}
@@ -425,9 +443,27 @@ export function CompassApp() {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-stone-400">
-                  {t("Acquired Persona (Select Your MBTI)", "后天人格模式（选择你的 MBTI）")}
-                </label>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <label className="text-xs font-medium uppercase tracking-wider text-stone-400">
+                    {t("Acquired Persona (Select Your MBTI)", "后天人格模式（选择你的 MBTI）")}
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setShowMbtiQuiz(true)}
+                    className="inline-flex items-center gap-1 rounded-full border border-teal-300/40 bg-teal-400/10 px-3 py-1 text-[11px] font-medium text-teal-200 transition hover:bg-teal-400/20"
+                  >
+                    <Sparkles className="h-3 w-3" />
+                    {t("Don't know? 30-sec Quick Test", "不知道 MBTI？30 秒极速快测")}
+                  </button>
+                </div>
+                {quizResultBadge && (
+                  <p className="mb-2 text-xs text-teal-200">
+                    {t(
+                      `Quick test matched you as ${quizResultBadge} — auto-selected below!`,
+                      `30 秒快测结果：${quizResultBadge}，已为你自动选中！`
+                    )}
+                  </p>
+                )}
                 <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
                   {MBTI_TYPES.map((type) => (
                     <button
@@ -962,6 +998,18 @@ export function CompassApp() {
         </>
       )}
 
+      {showMbtiQuiz && (
+        <QuickMbtiQuiz
+          locale={locale}
+          onClose={() => setShowMbtiQuiz(false)}
+          onComplete={(detected) => {
+            setMbti(detected);
+            setQuizResultBadge(detected);
+            setShowMbtiQuiz(false);
+          }}
+        />
+      )}
+
       {/* Alipay Quick Unlock Modal (Chinese Users / Pre-Creem Fast Validation) */}
       {showAlipayModal && (
         <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
@@ -1023,6 +1071,9 @@ export function CompassApp() {
         <div className="mb-2 flex flex-wrap items-center justify-center gap-5 text-stone-400">
           <Link href="/insights" className="hover:text-stone-200">
             {t("192 MBTI × Zodiac Library", "192 人格×星座库")}
+          </Link>
+          <Link href="/bazi-mbti" className="hover:text-stone-200">
+            {t("160 BaZi × MBTI Library", "160 日主×人格库")}
           </Link>
           <Link href="/pricing" className="hover:text-stone-200">
             {t("Pricing", "定价")}
