@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
               letterSpacing: "2px",
             }}
           >
-            <span>✦ ORIGINCOMPASS</span>
+            <span>ORIGINCOMPASS</span>
           </div>
           <div
             style={{
