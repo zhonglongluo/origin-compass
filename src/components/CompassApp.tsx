@@ -33,6 +33,7 @@ import { RadarChart } from "./RadarChart";
 import { CompatibilityPanel } from "./CompatibilityPanel";
 import { DecisionOraclePanel } from "./DecisionOraclePanel";
 import { QuickMbtiQuiz } from "./QuickMbtiQuiz";
+import { AfdianPayModal } from "./AfdianPayModal";
 
 const ELEMENT_COLORS: Record<FiveElement, string> = {
   Wood: "bg-emerald-400",
@@ -81,12 +82,8 @@ export function CompassApp() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [demoUnlocked, setDemoUnlocked] = useState(false);
   const [paidVerified, setPaidVerified] = useState(false);
-  const [showAlipayModal, setShowAlipayModal] = useState(false);
+  const [showAfdianModal, setShowAfdianModal] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
-
-  const alipayUrl =
-    process.env.NEXT_PUBLIC_ALIPAY_URL ||
-    "https://qr.alipay.com/2m6112208i0gdlau7w6npfb";
 
   // Pick up ?mbti=XXXX from SEO pages, restore chart after Creem redirect & verify payment on server
   useEffect(() => {
@@ -862,23 +859,24 @@ export function CompassApp() {
                       <>
                         <button
                           type="button"
+                          onClick={() => setShowAfdianModal(true)}
+                          className="rounded-xl bg-gradient-to-r from-amber-300 via-amber-200 to-teal-200 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-lg transition hover:opacity-95"
+                        >
+                          {t(
+                            "Unlock Full Report · WeChat / Alipay",
+                            `微信 / 支付宝一键解锁 · ¥${process.env.NEXT_PUBLIC_AFDIAN_PRICE_CNY || "9.9"}`
+                          )}
+                        </button>
+                        <button
+                          type="button"
                           disabled={unlocking}
                           onClick={handleUnlockFullReport}
-                          className="rounded-xl bg-amber-300 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-lg transition hover:bg-amber-200 disabled:opacity-60"
+                          className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-medium text-stone-200 transition hover:border-amber-300/50 hover:text-amber-100 disabled:opacity-60"
                         >
                           {unlocking
-                            ? t("Initializing...", "正在连接...")
-                            : t("Unlock Full Report · $12.90", "海外卡解锁 · $12.90")}
+                            ? t("Connecting...", "正在连接...")
+                            : t("International Card · $12.90", "海外卡 / 演示体验")}
                         </button>
-                        {locale === "zh" && (
-                          <button
-                            type="button"
-                            onClick={() => setShowAlipayModal(true)}
-                            className="rounded-xl border border-sky-400/50 bg-sky-500/20 px-4 py-3 text-sm font-semibold text-sky-100 shadow-lg transition hover:bg-sky-500/30"
-                          >
-                            支付宝快速解锁 · ¥19.9
-                          </button>
-                        )}
                       </>
                     ) : (
                       <button
@@ -1010,60 +1008,16 @@ export function CompassApp() {
         />
       )}
 
-      {/* Alipay Quick Unlock Modal (Chinese Users / Pre-Creem Fast Validation) */}
-      {showAlipayModal && (
-        <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="glass-card w-full max-w-md rounded-2xl border-sky-400/30 p-6">
-            <div className="flex items-center justify-between">
-              <h4 className="text-lg font-semibold text-stone-50">
-                支付宝快速支持解锁（¥19.9 买断）
-              </h4>
-              <button
-                type="button"
-                onClick={() => setShowAlipayModal(false)}
-                className="text-xs text-stone-400 hover:text-stone-200"
-              >
-                关闭
-              </button>
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-stone-300">
-              点击下方按钮跳转支付宝支持 ¥19.9（或扫码支付），即可立即解锁全部 4 大先天×后天深度章节、精美白底 PDF 导出与专属大师提示词包。
-            </p>
-            <div className="mt-4 flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-white p-4">
-              <img
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(alipayUrl)}`}
-                alt="支付宝收款二维码"
-                width={180}
-                height={180}
-                className="rounded-lg"
-              />
-              <a
-                href={alipayUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1677ff] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0958d9]"
-              >
-                手机端直接打开支付宝支付 →
-              </a>
-            </div>
-            <div className="mt-5 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsUnlocked(true);
-                  setPaidVerified(true);
-                  setShowAlipayModal(false);
-                }}
-                className="w-full rounded-xl bg-gradient-to-r from-amber-300 to-teal-300 py-3 text-sm font-semibold text-zinc-950 transition hover:opacity-95"
-              >
-                我已完成支付，立即解锁完整说明书
-              </button>
-              <p className="text-center text-[11px] text-stone-400">
-                独立开发自律解锁通道 · 支持刷新后一键导出 PDF 永久保存
-              </p>
-            </div>
-          </div>
-        </div>
+      {showAfdianModal && (
+        <AfdianPayModal
+          locale={locale}
+          onClose={() => setShowAfdianModal(false)}
+          onUnlocked={() => {
+            setIsUnlocked(true);
+            setPaidVerified(true);
+            setShowAfdianModal(false);
+          }}
+        />
       )}
 
       {/* Compliance Footer */}
