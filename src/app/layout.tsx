@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://origin-compass-one.vercel.app"
   ),
+  verification: {
+    google: "HcpsAqabXFVhwu8snje9kEWXY1vQTKyPewn77uUCnxM",
+  },
   title: "OriginCompass | Nature × Nurture Life Blueprint & Decision Compass",
   description:
     "Decode your innate Eastern BaZi, I Ching & Western Astrology blueprint against your acquired MBTI persona. Quantify internal friction and clarify your next move.",
