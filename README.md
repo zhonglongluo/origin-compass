@@ -1,37 +1,29 @@
 # OriginCompass (本元罗盘)
 
-**Nature × Nurture Life Blueprint & Decision Compass** — Route A Overseas Bilingual (EN / 中文) MVP.
+**Live Demo:** https://origin-compass-one.vercel.app/
 
-Combines deterministic **Eastern BaZi & Bagua** (`lunar-javascript`), **NASA-grade Western Astrology & 64-Gate Solar I Ching** (`astronomy-engine`), and **Numerology** against **Acquired MBTI** to quantify internal friction and output an actionable compass.
+**Nature × Nurture Life Blueprint & Decision Compass** — 100% Zero-LLM-API bilingual (EN / 中文) web application.
 
-## Quick Start
+## Core Features
+
+- **Deterministic Cross-System Engine (<20ms, $0 API cost)**:
+  - **Eastern BaZi & Bagua** (`lunar-javascript`): True Solar Time calibration, Four Pillars, Ten Gods, weighted Five Elements, Day Master strength, Ming Gua directions, and 2026 Annual Pillar synergy.
+  - **Western Ephemeris & 64-Gate Solar I Ching** (`astronomy-engine`): NASA-grade Sun, Moon, Rising, Mercury, Venus, Mars, plus Rave Mandala 64-Gate Solar I Ching hexagram.
+  - **Numerology**: Life Path (preserving 11/22/33) and Personal Year cycle (1–9).
+  - **Nature vs. Nurture 5-Axis Radar**: Quantifies Alignment Score, Hidden Friction Index, Primary Tension diagnosis, and generates a 4-chapter Executive Playbook + printable PDF + Grounded Master Prompt.
+- **30-Second Quick MBTI Quiz**: Built-in 8-question bilingual test for visitors who don't know their MBTI yet.
+- **2-Person Compatibility Mode**: Romantic, Co-Founder, and Friendship cross-system synastry.
+- **I Ching Decision Oracle**: Plum Blossom (梅花易数) 64-Hexagram casting with Ti-Yong momentum reading.
+- **371 Pre-rendered Pages & SEO**: 192 MBTI × Zodiac pages (`/insights`), 160 BaZi Day Master × MBTI pages (`/bazi-mbti`), automatic `/sitemap.xml`, `/robots.txt`, and `/opengraph-image`.
+- **Dual Automatic Payments**:
+  - **Afdian (爱发电 · WeChat Pay & Alipay)**: `/api/afdian/status` stateless OpenAPI auto-verification (zero card keys).
+  - **Creem (International Cards & Apple Pay)**: `/api/checkout`, `/api/checkout/verify`, and `/api/webhook/creem`.
+
+## Local Development
 
 ```bash
-# If Node is installed locally in ~/.local/node:
 export PATH="$HOME/.local/node/bin:$PATH"
-
 npm install
-npm run test:engine   # Verify deterministic BaZi + Astrology + Synthesis engine
-npm run dev           # Open http://localhost:3000
+npm run test:engine
+npm run dev
 ```
-
-## Optional AI Narrative Enhancement
-
-Copy `.env.example` to `.env.local` and fill in any OpenAI-compatible API key (DeepSeek, OpenAI, OpenRouter, Gemini):
-
-```env
-LLM_API_KEY=your-key
-LLM_BASE_URL=https://api.deepseek.com/v1
-LLM_MODEL=deepseek-chat
-```
-
-Without an API key, the app runs 100% locally using the built-in deterministic synthesis engine.
-
-## Architecture
-
-- `src/lib/engine/bazi.ts` — True Solar Time correction, Four Pillars, Weighted Five Elements, Day Master strength, Ming Gua Bagua directions, 2026 Annual Pillar synergy
-- `src/lib/engine/astrology.ts` — Geocentric Sun, Moon, Ascendant (Rising), Mercury, Venus, Mars + Rave Mandala 64-Gate Solar I Ching mapping
-- `src/lib/engine/numerology.ts` — Life Path (preserving 11/22/33), Birthday Number, Personal Year cycle
-- `src/lib/engine/synthesis.ts` — 5-Axis Nature vs. Nurture projection, Alignment Score, Friction Index, Conflict Diagnosis & Action Compass
-- `src/app/api/analyze/route.ts` — Validation, deterministic calculation, optional grounded LLM narrative
-- `src/app/pricing`, `/terms`, `/privacy` — MoR compliance pages ready for Creem / Paddle review
