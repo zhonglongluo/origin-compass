@@ -875,7 +875,7 @@ export function CompassApp() {
                         >
                           {unlocking
                             ? t("Connecting...", "正在连接...")
-                            : t("International Card · $12.90", "海外卡 / 演示体验")}
+                            : t("International Card · $12.90", "海外卡 / Apple Pay · $12.90")}
                         </button>
                       </>
                     ) : (
