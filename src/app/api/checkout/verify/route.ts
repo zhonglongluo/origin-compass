@@ -8,6 +8,22 @@ function getCreemBaseUrl(apiKey: string): string {
   return "https://api.creem.io/v1";
 }
 
+function normalizeCheckout(data: unknown): Record<string, unknown> | null {
+  if (!data || typeof data !== "object") return null;
+  const record = data as Record<string, unknown>;
+  if (record.object === "list" && Array.isArray(record.data)) {
+    const first = record.data[0];
+    return first && typeof first === "object" ? (first as Record<string, unknown>) : null;
+  }
+  return record;
+}
+
+function readProductId(data: Record<string, unknown>): string | null {
+  const product = data.product as Record<string, unknown> | undefined;
+  const productId = data.product_id || product?.id;
+  return typeof productId === "string" && productId ? productId : null;
+}
+
 function verifyCreemRedirectSignature(
   params: Record<string, string | null>,
   signature: string,
@@ -50,6 +66,8 @@ export async function GET(req: NextRequest) {
   const requestId = url.searchParams.get("request_id");
   const signature = url.searchParams.get("signature");
 
+  const expectedProductId = process.env.CREEM_PRODUCT_ID?.trim();
+
   if (!apiKey) {
     return NextResponse.json({ verified: false, error: "Creem API key not configured." }, { status: 400 });
   }
@@ -73,12 +91,17 @@ export async function GET(req: NextRequest) {
       signature,
       apiKey
     );
+    if (verified && productId !== expectedProductId) {
+      verified = false;
+    }
   }
 
   // 2. Authoritative fallback: verify checkout status directly via Creem API
   if (!verified) {
     try {
       const baseUrl = getCreemBaseUrl(apiKey);
+      let checkout: Record<string, unknown> | null = null;
+
       const res = await fetch(
         `${baseUrl}/checkouts?checkout_id=${encodeURIComponent(checkoutId)}`,
         {
@@ -87,11 +110,26 @@ export async function GET(req: NextRequest) {
         }
       );
       if (res.ok) {
-        const data = (await res.json()) as { status?: string };
-        if (data.status === "completed") {
-          verified = true;
+        checkout = normalizeCheckout(await res.json());
+      } else {
+        const fallback = await fetch(
+          `${baseUrl}/checkouts/${encodeURIComponent(checkoutId)}`,
+          {
+            headers: { "x-api-key": apiKey },
+            cache: "no-store",
+          }
+        );
+        if (fallback.ok) {
+          checkout = normalizeCheckout(await fallback.json());
         }
       }
+
+      const checkoutStatus = typeof checkout?.status === "string" ? checkout.status : "";
+      const checkoutProductId = checkout ? readProductId(checkout) : null;
+      verified =
+        checkoutStatus === "completed" &&
+        Boolean(expectedProductId) &&
+        checkoutProductId === expectedProductId;
     } catch (err) {
       console.error("[/api/checkout/verify] Creem API error:", err);
     }
