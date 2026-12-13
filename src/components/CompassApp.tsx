@@ -92,6 +92,18 @@ export function CompassApp() {
       setMbti(paramMbti);
     }
 
+    fetch(`/api/session`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data: { unlocked?: boolean }) => {
+        if (data.unlocked) {
+          setIsUnlocked(true);
+          setPaidVerified(true);
+        }
+      })
+      .catch(() => {
+        // A transient session check must not block the report flow.
+      });
+
     const checkoutId = params.get("checkout_id");
     if (params.get("payment") === "verify" && checkoutId) {
       // Restore the user's pre-checkout blueprint from localStorage
