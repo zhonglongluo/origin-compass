@@ -10,7 +10,7 @@ function getCreemBaseUrl(apiKey: string): string {
 
 /**
  * Creates a real Creem hosted checkout session (supports both Test Mode & Production).
- * Falls back to local demo unlock only when CREEM_API_KEY / CREEM_PRODUCT_ID are unset.
+ * Refuses to unlock locally when payment credentials are missing.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -28,12 +28,10 @@ export async function POST(req: NextRequest) {
     ).replace(/\/$/, "");
 
     if (!apiKey || !productId) {
-      return NextResponse.json({
-        demoMode: true,
-        unlocked: true,
-        message:
-          "Demo mode active (CREEM_API_KEY not configured). Full report unlocked locally for preview.",
-      });
+      return NextResponse.json(
+        { error: "Payment provider is not configured. Please contact support." },
+        { status: 503 }
+      );
     }
 
     const requestId = `oc_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
@@ -66,7 +64,6 @@ export async function POST(req: NextRequest) {
 
     const data = (await creemRes.json()) as { id?: string; checkout_url?: string };
     return NextResponse.json({
-      demoMode: false,
       checkoutId: data.id,
       checkoutUrl: data.checkout_url,
     });

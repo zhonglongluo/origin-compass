@@ -80,7 +80,6 @@ export function CompassApp() {
 
   const [unlocking, setUnlocking] = useState(false);
   const [isUnlocked, setIsUnlocked] = useState(false);
-  const [demoUnlocked, setDemoUnlocked] = useState(false);
   const [paidVerified, setPaidVerified] = useState(false);
   const [showAfdianModal, setShowAfdianModal] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -173,10 +172,7 @@ export function CompassApp() {
         }),
       });
       const data = (await res.json()) as {
-        demoMode?: boolean;
-        unlocked?: boolean;
         checkoutUrl?: string;
-        message?: string;
         error?: string;
       };
       if (!res.ok) throw new Error(data.error || "Checkout failed");
@@ -190,10 +186,7 @@ export function CompassApp() {
         window.location.href = data.checkoutUrl;
         return;
       }
-      if (data.demoMode && data.unlocked) {
-        setIsUnlocked(true);
-        setDemoUnlocked(true);
-      }
+      throw new Error("Checkout session was not created.");
     } catch (err) {
       setCheckoutError(err instanceof Error ? err.message : "Unable to start checkout");
     } finally {
@@ -896,14 +889,6 @@ export function CompassApp() {
                     {t(
                       "Payment verified! Your complete Nature × Nurture Executive Playbook & Master Prompt Kit are now unlocked.",
                       "支付已验证成功！你的完整先天×后天人生说明书与专属大师提示词包已解锁，可直接导出 PDF 保存。"
-                    )}
-                  </p>
-                )}
-                {demoUnlocked && (
-                  <p className="no-print mt-4 rounded-xl border border-teal-300/30 bg-teal-400/10 px-4 py-2.5 text-xs text-teal-100">
-                    {t(
-                      "Local preview unlocked (Creem API key not set yet). You can now inspect all 4 chapters and export the Executive PDF.",
-                      "本地演示已自动解锁（暂未配置 Creem 支付密钥）。现在可直接查看全部 4 大深度章节并一键导出精美 PDF 说明书。"
                     )}
                   </p>
                 )}
