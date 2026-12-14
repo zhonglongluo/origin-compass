@@ -10,6 +10,7 @@
     "test:engine": "npx tsx scripts/verify-engine.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "astronomy-engine": "^2.1.19",
     "lucide-react": "^0.469.0",
     "lunar-javascript": "^1.7.7",

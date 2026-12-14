@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
 import {
   Compass,
   Sparkles,
@@ -164,6 +165,7 @@ export function CompassApp() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Analysis failed");
       setResult(data as FullAnalysisResult);
+      track("blueprint_generated", { mbti, focusArea, locale });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
@@ -173,6 +175,7 @@ export function CompassApp() {
 
   async function handleUnlockFullReport() {
     if (!result) return;
+    track("unlock_clicked_creem", { locale, mbti: result.acquired.mbti });
     setUnlocking(true);
     setCheckoutError(null);
     try {
@@ -567,7 +570,10 @@ export function CompassApp() {
                   <div className="no-print flex flex-wrap items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => downloadBlueprintPosterPng(result, locale)}
+                      onClick={() => {
+                        track("poster_downloaded", { locale, mbti: result.acquired.mbti });
+                        downloadBlueprintPosterPng(result, locale);
+                      }}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/40 bg-amber-300/15 px-3 py-1.5 text-xs font-semibold text-amber-100 transition hover:bg-amber-300/25"
                     >
                       <Download className="h-3.5 w-3.5" />
@@ -864,7 +870,10 @@ export function CompassApp() {
                       <>
                         <button
                           type="button"
-                          onClick={() => setShowAfdianModal(true)}
+                          onClick={() => {
+                            track("unlock_clicked_afdian", { locale, mbti: result.acquired.mbti });
+                            setShowAfdianModal(true);
+                          }}
                           className="rounded-xl bg-gradient-to-r from-amber-300 via-amber-200 to-teal-200 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-lg transition hover:opacity-95"
                         >
                           {t(
