@@ -904,6 +904,18 @@ export function CompassApp() {
                     )}
                   </div>
                 </div>
+                {!isUnlocked && (
+                  <p className="no-print mt-3 text-[11px] text-stone-400">
+                    {t(
+                      "18+ only. Digital self-reflection & entertainment report (non-advisory). 14-day refund policy via Creem / Afdian. By purchasing you agree to our ",
+                      "仅限 18 周岁以上使用 · 数字化自我探索与娱乐参考报告（非专业建议），支持 14 天售后退款。购买即表示同意"
+                    )}
+                    <Link href="/terms" className="text-amber-200 underline hover:text-amber-100">
+                      {t("Terms & Legal Disclaimer", "《服务条款与免责声明》")}
+                    </Link>
+                    .
+                  </p>
+                )}
 
                 {paidVerified && (
                   <p className="no-print mt-4 rounded-xl border border-teal-300/40 bg-teal-400/15 px-4 py-2.5 text-xs text-teal-100">
@@ -1026,9 +1038,9 @@ export function CompassApp() {
         />
       )}
 
-      {/* Compliance Footer */}
-      <footer className="no-print mt-auto border-t border-white/10 pt-8 text-center text-xs text-stone-500">
-        <div className="mb-2 flex flex-wrap items-center justify-center gap-5 text-stone-400">
+      {/* Compliance Footer (Disclaimer also prints on exported PDFs) */}
+      <footer className="mt-auto border-t border-white/10 pt-8 text-center text-xs text-stone-500">
+        <div className="no-print mb-2.5 flex flex-wrap items-center justify-center gap-5 text-stone-400">
           <Link href="/insights" className="hover:text-stone-200">
             {t("192 MBTI × Zodiac Library", "192 人格×星座库")}
           </Link>
@@ -1039,16 +1051,16 @@ export function CompassApp() {
             {t("Pricing", "定价")}
           </Link>
           <Link href="/terms" className="hover:text-stone-200">
-            {t("Terms of Service", "服务条款")}
+            {t("Terms & Disclaimer", "服务条款与免责声明")}
           </Link>
           <Link href="/privacy" className="hover:text-stone-200">
             {t("Privacy Policy", "隐私政策")}
           </Link>
         </div>
-        <p>
+        <p className="mx-auto max-w-3xl leading-relaxed">
           {t(
-            "OriginCompass is an automated self-discovery and personality analytics software tool. All reports are generated algorithmically for personal reflection, cultural exploration, and entertainment purposes only.",
-            "OriginCompass（本元罗盘）是一款自动化性格与自我探索分析软件，所有内容仅供自我认知、传统文化探索与娱乐参考，不构成医疗、法律或财务建议。"
+            "18+ Only. OriginCompass is an independent automated self-reflection and cultural analytics tool—not affiliated with The Myers-Briggs Company (MBTI®). Outputs are algorithmic and provided strictly for personal exploration and entertainment, not medical, psychological, financial, or legal advice. Zero-database processing: your birth inputs are never stored on our servers.",
+            "仅限 18 周岁及以上使用。OriginCompass（本元罗盘）为独立开发的自动化性格与传统文化探索工具，与 The Myers-Briggs Company（MBTI® 商标持有人）无隶属关系。站内所有内容及导出 PDF 均由算法自动生成，仅供自我认知与娱乐参考，不构成医疗、心理诊疗、财务或法律建议，亦不作未来结果保证。无数据库架构：您的生辰信息绝不留存于服务器。"
           )}
         </p>
       </footer>

@@ -258,6 +258,12 @@ export function QuickMbtiQuiz({ locale, onComplete, onClose }: QuickMbtiQuizProp
           </span>
           <span>{t("Auto-fills your blueprint", "测完自动填入罗盘")}</span>
         </div>
+        <p className="mt-3 border-t border-white/10 pt-2.5 text-[10px] text-stone-500">
+          {t(
+            "Informal self-reflection finder only; not an official MBTI® assessment or affiliated with The Myers-Briggs Company.",
+            "本快测为独立趣味性格参考工具，非官方 MBTI® 认证测评，与 The Myers-Briggs Company 无关。"
+          )}
+        </p>
       </div>
     </div>
   );

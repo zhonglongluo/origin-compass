@@ -299,10 +299,10 @@ export function AfdianPayModal({
           {claimError && <p className="mt-2 text-rose-300">{claimError}</p>}
         </details>
 
-        <p className="mt-3 text-center text-[11px] text-stone-500">
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-stone-500">
           {t(
-            "Secured via Afdian official WeChat Pay & Alipay checkout. Zero card keys required.",
-            "由爱发电官方微信 / 支付宝收银台安全收款 · 付完免卡密自动解锁"
+            "18+ only. By purchasing, you agree to our Terms of Service (automated self-reflection & entertainment software; non-advisory). Secured via Afdian.",
+            "仅限 18 周岁以上使用 · 付款即表示同意服务条款（仅供自我探索与娱乐参考，非专业建议）。由爱发电官方收银台收款。"
           )}
         </p>
       </div>

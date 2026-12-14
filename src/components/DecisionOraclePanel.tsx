@@ -249,7 +249,13 @@ export function DecisionOraclePanel({ locale }: DecisionOraclePanelProps) {
               </ul>
             </div>
 
-            <div className="mt-4 flex justify-end">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] text-stone-500">
+                {t(
+                  "For reflective brainstorming & cultural interest only — not a prediction or professional advice.",
+                  "仅供传统文化启发与理性思考参考，不构成命运断言或专业建议。"
+                )}
+              </span>
               <button
                 type="button"
                 onClick={handleCopyPrompt}
