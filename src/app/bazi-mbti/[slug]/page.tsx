@@ -21,6 +21,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!data) return { title: "Blueprint Not Found | OriginCompass" };
 
   return {
+    alternates: {
+      canonical: `/bazi-mbti/${data.slug}`,
+    },
     title: `${data.titleEn} (${data.titleZh}) | OriginCompass`,
     description: `${data.coreGiftEn} ${data.wealthEn}`,
   };

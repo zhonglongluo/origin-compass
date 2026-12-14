@@ -4,6 +4,9 @@ import { MBTI_TYPES } from "@/lib/engine/cities";
 import { SUN_SIGNS_SEO } from "@/lib/seo/combinations";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "/insights",
+  },
   title: "MBTI × Zodiac Nature-Nurture Library (192 Blueprints) | OriginCompass",
   description:
     "Explore all 192 combinations of 16 MBTI types and 12 Sun Signs to understand Nature vs. Nurture tension, hidden burnout triggers, and career leverage.",

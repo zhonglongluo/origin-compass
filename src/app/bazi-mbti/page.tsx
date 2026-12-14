@@ -4,6 +4,9 @@ import { MBTI_TYPES } from "@/lib/engine/cities";
 import { DAY_MASTERS_SEO } from "@/lib/seo/daymasterCombinations";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "/bazi-mbti",
+  },
   title: "BaZi 10 Day Masters × 16 MBTI Library (160 Blueprints) | OriginCompass",
   description:
     "Explore all 160 combinations of Eastern BaZi Day Masters (甲乙丙丁戊己庚辛壬癸) and 16 MBTI types—career leverage, burnout patterns, and ideal co-founder matches.",

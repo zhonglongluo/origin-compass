@@ -21,6 +21,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!insight) return { title: "Blueprint Not Found | OriginCompass" };
 
   return {
+    alternates: {
+      canonical: `/insights/${insight.slug}`,
+    },
     title: `${insight.mbti} + ${insight.sun.sign} Sun: Hidden Friction, Career & BaZi Insight | OriginCompass`,
     description: `${insight.tensionAnalysis.slice(0, 155)}...`,
   };
@@ -33,8 +36,43 @@ export default async function CombinationInsightPage({ params }: PageProps) {
 
   const relatedSigns = SUN_SIGNS_SEO.filter((s) => s.slug !== insight.sun.slug).slice(0, 6);
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `Why do ${insight.mbti} with a ${insight.sun.sign} Sun experience burnout?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `${insight.burnoutTrigger} Baseline Nature-vs-Nurture friction for ${insight.mbti} × ${insight.sun.sign} is ${insight.frictionScore}% (${insight.frictionLevel}).`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `What careers suit an ${insight.mbti} ${insight.sun.sign} best?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: insight.careerLeverage,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `How should an ${insight.mbti} ${insight.sun.sign} make big decisions?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: insight.decisionRule,
+        },
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4 text-xs text-stone-400">
         <div className="flex items-center gap-3">
           <Link href="/" className="text-amber-300 hover:underline">
@@ -116,6 +154,31 @@ export default async function CombinationInsightPage({ params }: PageProps) {
           </p>
         </div>
       </div>
+
+      {/* Deep FAQ & Bilingual Summary for SEO Richness */}
+      <section className="glass-card mt-6 rounded-2xl p-6 space-y-4">
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-200">
+          Key Questions: {insight.mbti} × {insight.sun.sign} ({insight.sun.signZh})
+        </h2>
+        <div className="space-y-3 text-xs leading-relaxed text-stone-300">
+          <div>
+            <h3 className="font-semibold text-stone-100">
+              How rare or intense is the {insight.mbti} + {insight.sun.sign} combination?
+            </h3>
+            <p className="mt-1 text-stone-400">
+              With a {insight.sun.modality} {insight.sun.element} solar core driving {insight.sun.coreDrive}, pairing it with {insight.mbti} produces a {insight.frictionScore}% baseline friction rating ({insight.frictionLevel}). Knowing your Moon sign, Rising sign, and Eastern BaZi Five Elements refines this further into a personalized 5-axis radar.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-stone-100">
+              中文核心速览（{insight.mbti} × 太阳{insight.sun.signZh}）
+            </h3>
+            <p className="mt-1 text-stone-400">
+              太阳{insight.sun.signZh}（{insight.sun.element}象）的先天核心驱动力偏重「{insight.sun.coreDriveZh}」，与后天 {insight.mbti} 人格叠加后基础张力指数为 {insight.frictionScore}%。点击上方按钮填入出生时间与城市，即可免费叠加真太阳时八字、月亮/上升星座与 2026–2027 流年周期，生成完整五维反内耗雷达图。
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Internal linking for SEO crawlability */}
       <div className="mt-10 border-t border-white/10 pt-6">
